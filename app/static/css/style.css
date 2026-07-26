@@ -1,37 +1,221 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 2rem;
-  background: #f5f7fb;
-  color: #222;
+:root {
+  color-scheme: dark;
+  --bg: #060606;
+  --panel: #121212;
+  --panel-2: #1b1b1b;
+  --text: #f3f3f3;
+  --muted: #9a9a9a;
+  --accent: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
 }
 
-main {
-  max-width: 720px;
-  margin: 0 auto;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #080808 0%, #141414 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--border);
+  background: rgba(7, 7, 7, 0.95);
+  backdrop-filter: blur(18px);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff, #d4d4d4);
+  color: #080808;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.brand-block h1 {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+.brand-block p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 0.85rem 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.counter {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 textarea {
-  width: 100%;
-  min-height: 160px;
-  padding: 1rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  min-height: 190px;
+  resize: vertical;
+}
+
+.hint {
+  margin: 0.7rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sidebar-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.fastapi-tag {
+  color: #009688;
+  font-weight: 700;
 }
 
 button {
-  margin-top: 1rem;
-  padding: 0.7rem 1.2rem;
+  width: 100%;
   border: none;
-  border-radius: 6px;
-  background: #2563eb;
-  color: white;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: var(--accent);
+  color: #07111d;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-pre {
-  margin-top: 1rem;
-  background: white;
-  padding: 1rem;
-  border-radius: 8px;
-  white-space: pre-wrap;
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.workspace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.result-card {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: center;
+  max-width: 320px;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
 }

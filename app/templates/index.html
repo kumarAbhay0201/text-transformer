@@ -7,12 +7,52 @@
     <link rel="stylesheet" href="/static/css/style.css" />
   </head>
   <body>
-    <main>
-      <h1>Text Transformer</h1>
-      <textarea id="inputText" placeholder="Enter text to transform"></textarea>
-      <button id="transformBtn">Transform</button>
-      <pre id="outputText"></pre>
-    </main>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">T</div>
+          <div>
+            <h1>Text Transformer</h1>
+            <p>Polish your ideas with a refined AI workflow.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <label for="apiKey">API Key</label>
+          <div class="input-group">
+            <input id="apiKey" type="password" placeholder="Paste your API key" />
+            <button id="toggleApiKey" class="icon-btn" type="button" aria-label="Show API key">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <label for="inputText">Message</label>
+            <span id="charCount" class="counter">0 / 1000</span>
+          </div>
+          <textarea id="inputText" maxlength="1000" placeholder="Write your message here..."></textarea>
+          <p class="hint">Keep your message under 1000 characters.</p>
+          <button id="transformBtn" type="button">Transform</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <span>Developed using</span>
+          <span class="fastapi-tag">FastAPI</span>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="result-card">
+          <div id="outputText" class="empty-state">Your transformed output will appear here.</div>
+        </div>
+      </section>
+    </div>
+
     <script src="/static/js/app.js"></script>
   </body>
 </html>
