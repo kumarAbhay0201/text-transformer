@@ -2,4 +2,5 @@ from pydantic import BaseModel, Field
 
 
 class TransformRequest(BaseModel):
-    text: str = Field(..., min_length=1, description="Text to transform")
+    message: str = Field(..., min_length=1, description="The input text to be transformed")
+    key: str | None = Field(default=None, description="Optional API key for the transformation service")
