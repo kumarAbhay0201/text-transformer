@@ -1,6 +1,6 @@
 # 🚀 AI Text Transformer Microservice
 
-Transform one piece of text into platform-optimized content for multiple social media platforms using **FastAPI** and **Google Gemini**.
+Transform one piece of text into platform-optimized content for multiple social media platforms using **FastAPI**, **LangChain**, and **Google Gemini**.
 
 Instead of rewriting your content six different times, this microservice generates optimized versions for:
 
@@ -18,12 +18,12 @@ Simply enter your text, click **Transform**, and choose the version you like bes
 # ✨ Features
 
 * Generate content for **6 platforms simultaneously**
-* FastAPI backend
-* Simple HTML/CSS/JavaScript frontend
-* Powered by Google Gemini
-* Clean project architecture
-* REST API
-* Easy to customize prompts
+* Platform-aware character and word-limit rules
+* Separate Reddit title/body output with copy controls
+* FastAPI backend with LangChain and Gemini integration
+* Responsive HTML/CSS/JavaScript frontend
+* Skeleton loading states and copy-to-clipboard UX
+* REST API and lightweight service architecture
 * Docker support
 * Beginner-friendly codebase
 * 100% Open Source
@@ -76,12 +76,13 @@ README.md
 # ⚙️ Tech Stack
 
 * FastAPI
-* Python 3.12+
+* Python 3.13+
+* LangChain
+* LangChain Google GenAI
 * Google Gemini API
 * HTML
 * CSS
 * JavaScript
-* Jinja2
 * Uvicorn
 
 ---
@@ -170,7 +171,8 @@ http://127.0.0.1:8000
 
 ```json
 {
-  "message": "Artificial Intelligence is changing software development."
+  "message": "Artificial Intelligence is changing software development.",
+  "key": "your_gemini_api_key"
 }
 ```
 
@@ -182,6 +184,7 @@ http://127.0.0.1:8000
   "linkedin": "...",
   "facebook": "...",
   "reddit": "...",
+  "reddit_title": "...",
   "x": "...",
   "threads": "..."
 }
@@ -226,9 +229,10 @@ Before opening a large pull request, please create an issue so we can discuss th
 
 # 📌 Roadmap
 
-* [ ] Copy button
-* [ ] Character counter
-* [ ] Word counter
+* [x] Copy button
+* [x] Character counter
+* [x] Platform-specific limits
+* [x] Skeleton loading state
 * [ ] Dark mode
 * [ ] Multiple writing tones
 * [ ] Hashtag generation

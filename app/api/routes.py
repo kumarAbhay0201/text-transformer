@@ -18,6 +18,7 @@ async def transform(payload: TransformRequest) -> TransformResponse:
         linkedin=transformed.get("linkedin", ""),
         x=transformed.get("x", ""),
         reddit=transformed.get("reddit", ""),
+        reddit_title=transformed.get("reddit_title", ""),
         threads=transformed.get("threads", ""),
     )
 

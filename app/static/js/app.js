@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     linkedinOutput: document.getElementById('linkedinOutput'),
     xOutput: document.getElementById('xOutput'),
     redditOutput: document.getElementById('redditOutput'),
+    redditTitleOutput: document.getElementById('redditTitleOutput'),
     threadsOutput: document.getElementById('threadsOutput')
   };
 
@@ -137,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setOutputValue('linkedinOutput', data.linkedin);
         setOutputValue('xOutput', data.x);
         setOutputValue('redditOutput', data.reddit);
+        setOutputValue('redditTitleOutput', data.reddit_title);
         setOutputValue('threadsOutput', data.threads);
       } catch (error) {
         resetOutputs();

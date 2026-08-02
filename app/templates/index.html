@@ -85,9 +85,23 @@
             <article class="output-card">
               <div class="card-header">
                 <span>Reddit</span>
-                <button class="copy-btn" type="button" data-copy-target="redditOutput">Copy</button>
               </div>
-              <p id="redditOutput" class="output-text empty-state">Waiting for your polished post…</p>
+              <div class="reddit-stack">
+                <div class="reddit-subcard">
+                  <div class="subcard-header">
+                    <span>Title</span>
+                    <button class="copy-btn" type="button" data-copy-target="redditTitleOutput">Copy</button>
+                  </div>
+                  <p id="redditTitleOutput" class="output-text empty-state">Waiting for your polished title…</p>
+                </div>
+                <div class="reddit-subcard">
+                  <div class="subcard-header">
+                    <span>Body</span>
+                    <button class="copy-btn" type="button" data-copy-target="redditOutput">Copy</button>
+                  </div>
+                  <p id="redditOutput" class="output-text empty-state">Waiting for your polished post…</p>
+                </div>
+              </div>
             </article>
 
             <article class="output-card">

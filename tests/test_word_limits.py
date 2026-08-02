@@ -19,6 +19,7 @@ class WordLimitTests(unittest.TestCase):
             "linkedin": 70,
             "x": 25,
             "reddit": 60,
+            "reddit_title": 300,
             "threads": 40,
         }
 
