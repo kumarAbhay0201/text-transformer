@@ -3,12 +3,68 @@ document.addEventListener('DOMContentLoaded', () => {
   const apiKeyInput = document.getElementById('apiKey');
   const charCount = document.getElementById('charCount');
   const inputText = document.getElementById('inputText');
-  const output = document.getElementById('outputText');
   const transformButton = document.getElementById('transformBtn');
+  const copyButtons = document.querySelectorAll('.copy-btn');
+
+  const outputMap = {
+    instagramOutput: document.getElementById('instagramOutput'),
+    facebookOutput: document.getElementById('facebookOutput'),
+    linkedinOutput: document.getElementById('linkedinOutput'),
+    xOutput: document.getElementById('xOutput'),
+    redditOutput: document.getElementById('redditOutput'),
+    redditTitleOutput: document.getElementById('redditTitleOutput'),
+    threadsOutput: document.getElementById('threadsOutput')
+  };
 
   const updateCounter = () => {
     if (charCount && inputText) {
       charCount.textContent = `${inputText.value.length} / 1000`;
+    }
+  };
+
+  const resetOutputs = () => {
+    Object.values(outputMap).forEach((element) => {
+      if (element) {
+        element.textContent = 'Waiting for your polished post…';
+        element.classList.add('empty-state');
+      }
+    });
+  };
+
+  const setOutputValue = (key, value) => {
+    const element = outputMap[key];
+    if (!element) {
+      return;
+    }
+
+    element.textContent = value || 'No transformed text returned.';
+    element.classList.remove('empty-state', 'skeleton-stack');
+    element.innerHTML = element.textContent;
+  };
+
+  const showLoadingSkeletons = () => {
+    Object.values(outputMap).forEach((element) => {
+      if (!element) {
+        return;
+      }
+
+      element.classList.add('skeleton-stack', 'empty-state');
+      element.innerHTML = `
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      `;
+    });
+
+    if (transformButton) {
+      transformButton.disabled = true;
+      transformButton.textContent = 'Transforming...';
+    }
+  };
+
+  const hideLoadingSkeletons = () => {
+    if (transformButton) {
+      transformButton.disabled = false;
+      transformButton.textContent = 'Transform';
     }
   };
 
@@ -28,25 +84,70 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCounter();
   }
 
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const targetId = button.dataset.copyTarget;
+      const element = document.getElementById(targetId);
+      const text = element?.textContent?.trim();
+
+      if (!text) {
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 1200);
+      } catch (error) {
+        button.textContent = 'Copy failed';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 1200);
+      }
+    });
+  });
+
   if (transformButton) {
     transformButton.addEventListener('click', async () => {
-      const text = inputText?.value || '';
+      const text = inputText?.value?.trim() || '';
+      const apiKey = apiKeyInput?.value?.trim() || '';
+
+      if (!text) {
+        resetOutputs();
+        return;
+      }
+
+      showLoadingSkeletons();
 
       try {
         const response = await fetch('/api/transform', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text })
+          body: JSON.stringify({ message: text, key: apiKey })
         });
 
         const data = await response.json();
-        if (output) {
-          output.textContent = data.transformed_text;
+        if (!response.ok) {
+          throw new Error(data.detail || 'Unable to transform text.');
         }
+
+        setOutputValue('instagramOutput', data.instagram);
+        setOutputValue('facebookOutput', data.facebook);
+        setOutputValue('linkedinOutput', data.linkedin);
+        setOutputValue('xOutput', data.x);
+        setOutputValue('redditOutput', data.reddit);
+        setOutputValue('redditTitleOutput', data.reddit_title);
+        setOutputValue('threadsOutput', data.threads);
       } catch (error) {
-        if (output) {
-          output.textContent = 'Unable to transform text.';
+        resetOutputs();
+        if (outputMap.instagramOutput) {
+          outputMap.instagramOutput.textContent = error.message || 'Unable to transform text.';
+          outputMap.instagramOutput.classList.remove('empty-state');
         }
+      } finally {
+        hideLoadingSkeletons();
       }
     });
   }

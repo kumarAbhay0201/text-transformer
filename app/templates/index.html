@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Text Transformer</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
     <link rel="stylesheet" href="/static/css/style.css" />
   </head>
   <body>
@@ -20,7 +21,7 @@
         <div class="panel">
           <label for="apiKey">API Key</label>
           <div class="input-group">
-            <input id="apiKey" type="password" placeholder="Paste your API key" />
+            <input id="apiKey" type="password" placeholder="Gemini API key only" />
             <button id="toggleApiKey" class="icon-btn" type="button" aria-label="Show API key">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
@@ -47,8 +48,70 @@
       </aside>
 
       <section class="workspace">
-        <div class="result-card">
-          <div id="outputText" class="empty-state">Your transformed output will appear here.</div>
+        <div class="result-panel">
+          <div class="results-grid">
+            <article class="output-card">
+              <div class="card-header">
+                <span>Instagram</span>
+                <button class="copy-btn" type="button" data-copy-target="instagramOutput">Copy</button>
+              </div>
+              <p id="instagramOutput" class="output-text empty-state">Waiting for your polished post…</p>
+            </article>
+
+            <article class="output-card">
+              <div class="card-header">
+                <span>Facebook</span>
+                <button class="copy-btn" type="button" data-copy-target="facebookOutput">Copy</button>
+              </div>
+              <p id="facebookOutput" class="output-text empty-state">Waiting for your polished post…</p>
+            </article>
+
+            <article class="output-card">
+              <div class="card-header">
+                <span>LinkedIn</span>
+                <button class="copy-btn" type="button" data-copy-target="linkedinOutput">Copy</button>
+              </div>
+              <p id="linkedinOutput" class="output-text empty-state">Waiting for your polished post…</p>
+            </article>
+
+            <article class="output-card">
+              <div class="card-header">
+                <span>X / Twitter</span>
+                <button class="copy-btn" type="button" data-copy-target="xOutput">Copy</button>
+              </div>
+              <p id="xOutput" class="output-text empty-state">Waiting for your polished post…</p>
+            </article>
+
+            <article class="output-card">
+              <div class="card-header">
+                <span>Reddit</span>
+              </div>
+              <div class="reddit-stack">
+                <div class="reddit-subcard">
+                  <div class="subcard-header">
+                    <span>Title</span>
+                    <button class="copy-btn" type="button" data-copy-target="redditTitleOutput">Copy</button>
+                  </div>
+                  <p id="redditTitleOutput" class="output-text empty-state">Waiting for your polished title…</p>
+                </div>
+                <div class="reddit-subcard">
+                  <div class="subcard-header">
+                    <span>Body</span>
+                    <button class="copy-btn" type="button" data-copy-target="redditOutput">Copy</button>
+                  </div>
+                  <p id="redditOutput" class="output-text empty-state">Waiting for your polished post…</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="output-card">
+              <div class="card-header">
+                <span>Threads</span>
+                <button class="copy-btn" type="button" data-copy-target="threadsOutput">Copy</button>
+              </div>
+              <p id="threadsOutput" class="output-text empty-state">Waiting for your polished post…</p>
+            </article>
+          </div>
         </div>
       </section>
     </div>

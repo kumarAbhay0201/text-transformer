@@ -11,13 +11,14 @@ router.include_router(health_router)
 
 @router.post("/transform", response_model=TransformResponse)
 async def transform(payload: TransformRequest) -> TransformResponse:
-    transformed = transform_text(payload.message)
+    transformed = transform_text(payload.message, api_key=payload.key)
     return TransformResponse(
-        instagram=transformed,
-        facebook=transformed,
-        linkedin=transformed,
-        x=transformed,
-        reddit=transformed,
-        threads=transformed,
+        instagram=transformed.get("instagram", ""),
+        facebook=transformed.get("facebook", ""),
+        linkedin=transformed.get("linkedin", ""),
+        x=transformed.get("x", ""),
+        reddit=transformed.get("reddit", ""),
+        reddit_title=transformed.get("reddit_title", ""),
+        threads=transformed.get("threads", ""),
     )
 
